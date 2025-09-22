@@ -1,0 +1,160 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    animation: fadeIn 1s ease-in, gradientShift 10s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.message-box {
+    background-color: #FFF0F5;
+    border: 2px solid #FF69B4;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    width: 90vw;
+    max-width: 360px;
+    box-shadow: 0 6px 12px rgba(255, 105, 180, 0.3);
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.message-box::before {
+    content: '💖';
+    font-size: 1.8em;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.message-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.message {
+    font-size: 1.1em;
+    color: #FF1493;
+    margin: 8px 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.message-box:hover {
+    transform: scale(1.03) rotate(1deg);
+    background-color: #FFE4E1;
+    box-shadow: 0 8px 16px rgba(255, 105, 180, 0.5);
+}
+
+.message-box:active {
+    transform: scale(0.98);
+}
+
+.effect {
+    position: absolute;
+    font-size: 1.2em;
+    pointer-events: none;
+    animation: floatUp 1.2s ease-out forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) translateX(var(--random-x));
+    }
+}
+
+.background-heart, .background-flower {
+    position: absolute;
+    font-size: 1.5em;
+    color: #FF69B4;
+    pointer-events: none;
+    animation: float 4s linear forwards;
+    z-index: 1;
+}
+
+.background-sparkle {
+    position: absolute;
+    font-size: 1em;
+    color: #FF1493;
+    pointer-events: none;
+    animation: sparkle 2s ease-out forwards;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {
+        opacity: 0.7;
+        transform: translateY(0) translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) translateX(var(--random-x));
+    }
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2) translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-40px);
+    }
+}
+
+@media (max-width: 414px) {
+    .message-box {
+        padding: 15px;
+    }
+    .message {
+        font-size: 1em;
+    }
+    .message-box::before {
+        font-size: 1.5em;
+    }
+    .effect {
+        font-size: 1em;
+    }
+    .background-heart, .background-flower {
+        font-size: 1.2em;
+    }
+    .background-sparkle {
+        font-size: 0.8em;
+    }
+}
